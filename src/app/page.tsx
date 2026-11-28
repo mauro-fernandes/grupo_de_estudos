@@ -11,7 +11,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Todo from "../components/Todo";
 
-export const API = "http://localhost:3333";
+const API = "http://localhost:3333";
 
 export default function App() {
   const [todoList, setTodoList] = useState<TodoItem[]>([]);
