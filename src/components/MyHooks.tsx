@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const Hooks = () => {
   
@@ -23,12 +23,12 @@ const Hooks = () => {
     <div className="my-hooks">
       <h1>My Hooks</h1>
       <p>contagem: {contagem}</p>
-      <button onClick={() => setContagem(contagem + 1)}>Clicou x {contagem}</button>
-      <button onClick={() => countPlus1(contagem)}>Clicou x {contagem}</button>
+      <button type="button" onClick={() => setContagem(contagem + 1)}>Clicou x {contagem}</button>
+      <button type="button" onClick={() => countPlus1(contagem)}>Clicou x {contagem}</button>
 
       <p>Nova idade: {novaIdade}</p>
       {/* <button onClick={() => setNovaIdade(novaIdade+1)}>Mudar nova idade</button> */}
-      <button onClick={() => changeNewAge(novaIdade)}>Mudar nova idade</button>
+      <button type="button" onClick={() => changeNewAge(novaIdade)}>Mudar nova idade</button>
     </div>
   );
 };

@@ -21,8 +21,7 @@ const ToDoForm = ({ addTodo }: AddTodoFormProps) => {
   };
 
   return (
-    <>
-      <div className="todo-form">
+    <div className="todo-form">
         <h2>Adicionar tarefa:</h2>
         <form onSubmit={handleSubmit}>
           <input
@@ -54,7 +53,6 @@ const ToDoForm = ({ addTodo }: AddTodoFormProps) => {
           </div>
         </form>
       </div>
-    </>
   );
 };
 

@@ -5,7 +5,7 @@ export type ToDoProps = {
   removeTodo: (id: number) => void;
   completeTodo: (id: number) => void;
   editTodo: (id: number) => void;
-  setTodos: (todos: any) => any;
+  setTodos: (todos: TodoItem[]) => void;
   todoList?: TodoItem[];
 };
 
@@ -18,8 +18,7 @@ const Todo = ({
   todoList,
 }: ToDoProps) => {
   return (
-    <>
-      <div className="todo">
+    <div className="todo">
         <div
           className="text"
           style={{ textDecoration: todoItem.isCompleted ? "line-through" : "" }}
@@ -31,18 +30,19 @@ const Todo = ({
           </div>
         </div>
         <div className="button" style={{ display: "flex" }}>
-          <button className="edit" onClick={() => editTodo(todoItem.id)}>
+          <button type="button" className="edit" onClick={() => editTodo(todoItem.id)}>
             editar
           </button>
-          <button className="complete" onClick={() => completeTodo(todoItem.id)}>
+          <button type="button" className="complete" onClick={() => completeTodo(todoItem.id)}>
             concluído
           </button>
           <button
+            type="button"
             className="remove"
             onClick={() => {
               removeTodo(todoItem.id);
-              const filteredTodos = todoList ? todoList.filter((t: any) => t.id !== todoItem.id) : [];
-              console.log("removendo tarefa: " + todoItem.id);
+              const filteredTodos = todoList ? todoList.filter((todo) => todo.id !== todoItem.id) : [];
+              console.log(`removendo tarefa: ${todoItem.id}`);
               setTodos(filteredTodos);
             }}
           >
@@ -50,7 +50,6 @@ const Todo = ({
           </button>
         </div>
       </div>
-    </>
   );
 };
 

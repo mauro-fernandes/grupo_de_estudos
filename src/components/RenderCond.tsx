@@ -1,5 +1,10 @@
-const RenderCond = ({x, y, className}: any) => {
+type RenderCondProps = {
+  x: number;
+  y: number;
+  className: string;
+};
 
+const RenderCond = ({ x, y, className }: RenderCondProps) => {
   return (
     <div className={className}>
       <h3>Conditional Rendering</h3>

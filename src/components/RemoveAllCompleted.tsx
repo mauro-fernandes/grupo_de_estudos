@@ -1,4 +1,4 @@
-import React from 'react'
+
 
 
 type Props = { value: (value: string) => void }
@@ -13,7 +13,7 @@ const RemoveAllCompleted = (props: Props) => {
 
   return (
     <div>
-       <button className="remove" onClick={remove} >Excluir tarefas completas</button>
+       <button type="button" className="remove" onClick={remove} >Excluir tarefas completas</button>
     </div>
   )
 }

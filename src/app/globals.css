@@ -1,5 +1,5 @@
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
 
 /* Define CSS variables for common values */
 :root {
@@ -32,7 +32,7 @@ body {
 
 body::before {
   content: "";
-  background-image: url("..//img/pexels-steve-johnson-1269968\ \(Médio\).jpg");
+  background-image: url("../img/pexels-steve-johnson-1269968 (Médio).jpg");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

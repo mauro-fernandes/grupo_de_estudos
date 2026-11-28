@@ -3,7 +3,7 @@
 ## ⚡ Instalação Rápida
 
 ```bash
-# 1. Use Node.js 22 e instale as dependências
+# 1. Use Node.js 22.12+ e instale as dependências
 npm ci
 
 # 2. Iniciar servidor de desenvolvimento
@@ -24,7 +24,7 @@ npm run build        # Build otimizado para produção
 npm run start        # Inicia servidor de produção
 
 # 🔍 Qualidade de Código
-npm run lint         # Verifica linting com ESLint
+npm run lint         # Verifica linting com Biome
 
 # 🗄️ Backend Local
 npm run server       # JSON Server na porta 3333

@@ -22,7 +22,7 @@ export default function App() {
 
   useEffect(() => {
     const loadData = async () => {
-      const response = await fetch(API + "/todos")
+      const response = await fetch(`${API}/todos`)
         .then((response) => response.json())
         .then((data) => data)
         .catch((error) => {
@@ -46,7 +46,7 @@ export default function App() {
     };
 
     const updatedTodoList = todoList ? [...todoList, todoItem] : [todoItem];
-    await fetch(API + "/todos", {
+    await fetch(`${API}/todos`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -60,7 +60,7 @@ export default function App() {
 
   const handleRemoveTodo = async (id: number) => {
     const newTodos = todoList ? [...todoList] : [];
-    await fetch(API + "/todos/" + id, {
+    await fetch(`${API}/todos/${id}`, {
       method: "DELETE",
     });
     const filteredTodos = newTodos.filter((todo) =>
@@ -75,26 +75,24 @@ export default function App() {
     newTodos.map(async (todo) => {
       if (todo.id === id) {
         todo.isCompleted = !todo.isCompleted;
-        await fetch(API + "/todos/" + id, {
+        await fetch(`${API}/todos/${id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ id, isCompleted: todo.isCompleted }),
         });
-      } else todo = todo;
+      }
     });
     setTodoList(newTodos);
   };
 
   // TODO: Editar tarefa
-  const handleEditTodo = async (id: number) => {
+  const _handleEditTodo = async (id: number) => {
     const newTodos = todoList ? [...todoList] : [];
     newTodos.map(async (todo) => {
       if (todo.id === id) {
-        todo.title = todo.title;
-        todo.category = todo.category;
-        await fetch(API + "/todos/" + id, {
+        await fetch(`${API}/todos/${id}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -105,7 +103,7 @@ export default function App() {
             category: todo.category,
           }),
         });
-      } else todo = todo;
+      }
     });
     setTodoList(newTodos);
   };
@@ -128,11 +126,9 @@ export default function App() {
 
   if (todoList === undefined) {
     return (
-      <>
       <p style={{ textAlign: "center" }}>
         <ApiFail />
       </p>
-      </>
     );
   }
 
@@ -172,10 +168,10 @@ export default function App() {
             {todoList
               .filter((todo) => {
                 if (filter === "All") {
-                  return todo;
+                  return true;
                 } else if (filter === "Completed") {
                   return todo.isCompleted;
-                } else if (filter === "Incomplete") {
+                } else {
                   return !todo.isCompleted;
                 }
               })

@@ -1,11 +1,9 @@
-import React from "react";
-
 export type FilterProps = {
   filter: string;
   setFilter: (filter: string) => void;
   setSort: (sort: string) => void;
-  todos: any;
-  setTodos: (todos: any) => any;
+  todos: TodoItem[];
+  setTodos: (todos: TodoItem[]) => void;
   handleRemoveTodo: (id: number) => void;
 };
 
@@ -31,34 +29,32 @@ const Filter = ({
         </div>
         <div>
           <h4>Ordem alfabética:</h4>
-          <button onClick={() => setSort("Asc")}>{"(->)"} Asc</button>
-          <button onClick={() => setSort("Desc")}>{"(<-)"}Desc</button>
+          <button type="button" onClick={() => setSort("Asc")}>{"(->)"} Asc</button>
+          <button type="button" onClick={() => setSort("Desc")}>{"(<-)"}Desc</button>
         </div>
       </div>
       {/* <RemoveAllCompleted value={setFilter}/> */}
       <button
+        type="button"
         className="remove"
         onClick={async () => {
           console.log("excluindo somente as tarefas completas!");
           const newTodos = todos ? [...todos] : [];
           const nonCompletedTodos = newTodos.filter(
-            (todo: any) => !todo.isCompleted
+            (todo) => !todo.isCompleted
           );
-          console.log("nonCompleted: " + nonCompletedTodos);
+          console.log(`nonCompleted: ${nonCompletedTodos}`);
           // await
           // setTodos(nonCompletedTodos);
           const completedTodos = newTodos.filter(
-            (todo: any) => todo.isCompleted
+            (todo) => todo.isCompleted
           );
-          console.log("completed: " + completedTodos);
+          console.log(`completed: ${completedTodos}`);
 
-          async function deleteAllCompleted(completedTodos: any) {
-            completedTodos.forEach(async (todo: any) => await handleRemoveTodo(todo.id));
-            console.log(completedTodos);
-            
-          }
-          // await setTodos();
-          deleteAllCompleted(completedTodos).then(() => setTodos(nonCompletedTodos));
+          await Promise.all(
+            completedTodos.map((todo) => handleRemoveTodo(todo.id))
+          );
+          setTodos(nonCompletedTodos);
         }}
       >
         Excluir tarefas completas
