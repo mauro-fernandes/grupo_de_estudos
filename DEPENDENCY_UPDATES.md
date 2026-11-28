@@ -1,8 +1,7 @@
 # Atualização de dependências
 
-O projeto usa Next.js 16 e Node.js 22 nos workflows do GitHub Actions.
-O React 18 foi mantido para evitar uma migração adicional; seu suporte está
-obsoleto no Next.js 16 e será removido no Next.js 17.
+O projeto usa Next.js 16, React 19 e Node.js 22 nos workflows do GitHub Actions.
+As versões dos tipos do React também foram alinhadas com o React 19.
 
 Instale as dependências registradas no lockfile com `npm ci` e execute:
 

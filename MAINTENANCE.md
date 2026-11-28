@@ -13,5 +13,5 @@ Os workflows de CI, auditoria e deploy usam Node.js 22. O workflow de segurança
 executa também uma auditoria semanal aos domingos. Consulte os resultados na
 aba Actions; as etapas de auditoria existentes não bloqueiam o workflow.
 
-O React 18 ainda é aceito pelo Next.js 16, mas está obsoleto. Planeje sua
-atualização para React 19 antes de migrar para Next.js 17.
+O React e seus tipos estão fixados na linha 19. Mantenha `react`,
+`react-dom`, `@types/react` e `@types/react-dom` na mesma versão principal.

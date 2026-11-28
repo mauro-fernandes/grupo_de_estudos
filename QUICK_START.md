@@ -50,7 +50,7 @@ data/                # JSON Server database
 ## 🔐 Segurança
 
 Execute `npm audit` para verificar as vulnerabilidades conhecidas das versões
-registradas no lockfile.
+registradas no lockfile. O projeto utiliza React 19 com Next.js 16.
 
 Para mais detalhes, veja [DEPENDENCY_UPDATES.md](./DEPENDENCY_UPDATES.md)
 
