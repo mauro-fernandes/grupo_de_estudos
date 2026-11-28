@@ -1,5 +1,5 @@
 const ApiFail = () => {
-  return (<h3 >Falha no servidor...</h3>);
+  return (<>Falha no servidor...</>);
 }
 
 ApiFail.displayName = 'MyComponent';

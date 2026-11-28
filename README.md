@@ -2,17 +2,14 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+Use Node.js 22 and install the locked dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
 ```
+
+Then run the development server with `npm run dev`. Run `npm run server` in a
+separate terminal to start the local JSON backend.
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 

@@ -3,8 +3,8 @@
 ## ⚡ Instalação Rápida
 
 ```bash
-# 1. Instalar dependências (use --legacy-peer-deps)
-npm install --legacy-peer-deps
+# 1. Use Node.js 22 e instale as dependências
+npm ci
 
 # 2. Iniciar servidor de desenvolvimento
 npm run dev
@@ -49,13 +49,8 @@ data/                # JSON Server database
 
 ## 🔐 Segurança
 
-A aplicação foi atualizada com versões seguras:
-
-- ✅ **Next.js 14.2.35** - Suportado até abril 2025
-- ✅ **React 18.3.1** - Versão estável e segura
-- ✅ **Material-UI 9.6.0** - Versão mais recente
-- ✅ **PostCSS 8.5.34** - Vulnerabilidades resolvidas
-- ✅ **TypeScript 5.9.3** - Versão estável
+Execute `npm audit` para verificar as vulnerabilidades conhecidas das versões
+registradas no lockfile.
 
 Para mais detalhes, veja [DEPENDENCY_UPDATES.md](./DEPENDENCY_UPDATES.md)
 
@@ -63,9 +58,7 @@ Para mais detalhes, veja [DEPENDENCY_UPDATES.md](./DEPENDENCY_UPDATES.md)
 
 ### Erro: `Cannot find module`
 ```bash
-npm install --legacy-peer-deps
-rm -rf node_modules .next
-npm install
+npm ci
 ```
 
 ### Porta 3000 ocupada

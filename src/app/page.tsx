@@ -18,10 +18,9 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [sort, setSort] = useState("Asc");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
     const loadData = async () => {
       const response = await fetch(API + "/todos")
         .then((response) => response.json())
@@ -129,9 +128,11 @@ export default function App() {
 
   if (todoList === undefined) {
     return (
+      <>
       <p style={{ textAlign: "center" }}>
         <ApiFail />
       </p>
+      </>
     );
   }
 
