@@ -35,6 +35,18 @@
       "title": "lavar o carro",
       "category": "home",
       "isCompleted": false
+    },
+    {
+      "id": 7,
+      "title": "Fazer compras",
+      "category": "home",
+      "isCompleted": false
+    },
+    {
+      "id": 8,
+      "title": "Ir à academia",
+      "category": "health",
+      "isCompleted": false
     }
   ]
 }
