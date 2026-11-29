@@ -5,8 +5,6 @@ export type ToDoProps = {
   removeTodo: (id: number) => void;
   completeTodo: (id: number) => void;
   editTodo: (id: number) => void;
-  setTodos: (todos: TodoItem[]) => void;
-  todoList?: TodoItem[];
 };
 
 const Todo = ({
@@ -14,8 +12,6 @@ const Todo = ({
   editTodo,
   removeTodo,
   completeTodo,
-  setTodos,
-  todoList,
 }: ToDoProps) => {
   return (
     <div className="todo">
@@ -39,12 +35,7 @@ const Todo = ({
           <button
             type="button"
             className="remove"
-            onClick={() => {
-              removeTodo(todoItem.id);
-              const filteredTodos = todoList ? todoList.filter((todo) => todo.id !== todoItem.id) : [];
-              console.log(`removendo tarefa: ${todoItem.id}`);
-              setTodos(filteredTodos);
-            }}
+            onClick={() => removeTodo(todoItem.id)}
           >
             <DeleteOutlined fontSize="medium" />
           </button>

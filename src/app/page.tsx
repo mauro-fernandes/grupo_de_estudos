@@ -11,10 +11,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Todo from "../components/Todo";
 
-const API = "http://localhost:3333";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const API_URL = `${BASE_PATH}/api/todos`;
 
 export default function App() {
-  const [todoList, setTodoList] = useState<TodoItem[]>([]);
+  const [todoList, setTodoList] = useState<TodoItem[] | undefined>(undefined);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
   const [sort, setSort] = useState("Asc");
@@ -22,97 +23,124 @@ export default function App() {
 
   useEffect(() => {
     const loadData = async () => {
-      const response = await fetch(`${API}/todos`)
-        .then((response) => response.json())
-        .then((data) => data)
-        .catch((error) => {
-          console.log(error);
-          setTodoList([]);
-        })
-        .finally(() => console.log("finally fetch todos"));
+      try {
+        const response = await fetch(API_URL);
+        if (!response.ok) {
+          throw new Error(`Falha ao carregar tarefas: ${response.status}`);
+        }
 
-      setTodoList(response);
-      setLoading(false);
+        const todos: unknown = await response.json();
+        if (!Array.isArray(todos)) {
+          throw new Error("Resposta inválida ao carregar tarefas");
+        }
+        setTodoList(todos as TodoItem[]);
+      } catch (error) {
+        console.error(error);
+        setTodoList(undefined);
+      } finally {
+        setLoading(false);
+      }
     };
     loadData();
   }, []);
 
   const handleAddTodo = async (title: string, category: string) => {
     const todoItem = {
-      id: todoList ? todoList.length + 1 : 1,
+      id:
+        (todoList?.reduce(
+          (highestId, todo) => Math.max(highestId, todo.id),
+          0,
+        ) ?? 0) + 1,
       title,
       category,
       isCompleted: false,
     };
 
-    const updatedTodoList = todoList ? [...todoList, todoItem] : [todoItem];
-    await fetch(`${API}/todos`, {
+    const response = await fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(todoItem),
     });
+    if (!response.ok) {
+      throw new Error(`Falha ao criar tarefa: ${response.status}`);
+    }
+    const createdTodo = (await response.json()) as TodoItem;
+
     setFilter("All");
     setSearch("");
-    setTodoList(updatedTodoList);
+    setTodoList((todos) => [...(todos ?? []), createdTodo]);
   };
 
   const handleRemoveTodo = async (id: number) => {
-    const newTodos = todoList ? [...todoList] : [];
-    await fetch(`${API}/todos/${id}`, {
+    const response = await fetch(`${API_URL}/${id}`, {
       method: "DELETE",
     });
-    const filteredTodos = newTodos.filter((todo) =>
-      todo.id !== id ? todo : null
-    );
-    return filteredTodos;
-    // setTodos(filteredTodos);
+    if (!response.ok) {
+      throw new Error(`Falha ao excluir tarefa: ${response.status}`);
+    }
+    setTodoList((todos) => todos?.filter((todo) => todo.id !== id));
   };
 
   const handleCompleteTodo = async (id: number) => {
-    const newTodos = todoList ? [...todoList] : [];
-    newTodos.map(async (todo) => {
-      if (todo.id === id) {
-        todo.isCompleted = !todo.isCompleted;
-        await fetch(`${API}/todos/${id}`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ id, isCompleted: todo.isCompleted }),
-        });
-      }
+    const todo = todoList?.find((item) => item.id === id);
+    if (!todo) {
+      return;
+    }
+
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ isCompleted: !todo.isCompleted }),
     });
-    setTodoList(newTodos);
+    if (!response.ok) {
+      throw new Error(`Falha ao concluir tarefa: ${response.status}`);
+    }
+    const updatedTodo = (await response.json()) as TodoItem;
+    setTodoList((todos) =>
+      todos?.map((item) => (item.id === id ? updatedTodo : item)),
+    );
   };
 
-  // TODO: Editar tarefa
-  const _handleEditTodo = async (id: number) => {
-    const newTodos = todoList ? [...todoList] : [];
-    newTodos.map(async (todo) => {
-      if (todo.id === id) {
-        await fetch(`${API}/todos/${id}`, {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            id,
-            title: todo.title,
-            category: todo.category,
-          }),
-        });
-      }
+  const handleEditTodo = async (id: number) => {
+    const todo = todoList?.find((item) => item.id === id);
+    if (!todo) {
+      return;
+    }
+
+    const title = window.prompt("Título da tarefa:", todo.title);
+    if (title === null) {
+      return;
+    }
+    const category = window.prompt("Categoria da tarefa:", todo.category);
+    if (category === null) {
+      return;
+    }
+
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ title, category }),
     });
-    setTodoList(newTodos);
+    if (!response.ok) {
+      throw new Error(`Falha ao editar tarefa: ${response.status}`);
+    }
+    const updatedTodo = (await response.json()) as TodoItem;
+    setTodoList((todos) =>
+      todos?.map((item) => (item.id === id ? updatedTodo : item)),
+    );
   };
 
   if (loading) {
     return (
       <p style={{ textAlign: "center" }}>
         <Image
-          src="/check-list.png"
+          src={`${BASE_PATH}/check-list.png`}
           alt=""
           width={300}
           height={300}
@@ -188,10 +216,8 @@ export default function App() {
                   key={todo.id}
                   todoItem={todo}
                   removeTodo={handleRemoveTodo}
-                  setTodos={setTodoList}
-                  todoList={todoList}
                   completeTodo={handleCompleteTodo}
-                  editTodo={() => console.log("editando")}
+                  editTodo={handleEditTodo}
                 />
               ))}
           </div>
