@@ -1,9 +1,11 @@
-/** @type {import('next').NextConfig} */
 // Vazio por padrão (site na raiz). O deploy do GitHub Pages define
 // PAGES_BASE_PATH=/<repo>. Normaliza para "" ou "/segmento".
-const segment = (process.env.PAGES_BASE_PATH ?? "").trim().replace(/^\/+|\/+$/g, "");
+const segment = (process.env.PAGES_BASE_PATH ?? "")
+  .trim()
+  .replace(/^\/+|\/+$/g, "");
 const basePath = segment ? `/${segment}` : "";
 
+/** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
   basePath,
