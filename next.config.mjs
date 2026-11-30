@@ -13,8 +13,14 @@ const nextConfig = {
     NEXT_PUBLIC_BASE_PATH: isProd ? repoName : "",
   },
   turbopack: { root: process.cwd() },
-  allowedDevOrigins: ["localhost", "127.0.0.1", "::1"],
-
+  allowedDevOrigins: [
+    "localhost",
+    "127.0.0.1",
+    "::1",
+    ...(process.env.LOCAL_DEV_ORIGINS?.split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean) ?? []),
+  ],
 };
 
 export default nextConfig;

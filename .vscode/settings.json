@@ -1,0 +1,5 @@
+{
+    "git.branchProtectionPrompt": "alwaysCommit",
+    "github.branchProtection": false,
+    "githubPullRequests.deleteBranchAfterMerge": true
+}
