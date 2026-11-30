@@ -1,16 +1,18 @@
 /** @type {import('next').NextConfig} */
-const isProd = process.env.NODE_ENV === "production";
-const repoName = "/grupo_de_estudos";
+// Vazio por padrão (site na raiz). O deploy do GitHub Pages define
+// PAGES_BASE_PATH=/<repo>. Normaliza para "" ou "/segmento".
+const segment = (process.env.PAGES_BASE_PATH ?? "").trim().replace(/^\/+|\/+$/g, "");
+const basePath = segment ? `/${segment}` : "";
 
 const nextConfig = {
   output: "export",
-  basePath: isProd ? repoName : "",
-  assetPrefix: isProd ? repoName : "",
+  basePath,
+  assetPrefix: basePath,
   images: {
     unoptimized: true,
   },
   env: {
-    NEXT_PUBLIC_BASE_PATH: isProd ? repoName : "",
+    NEXT_PUBLIC_BASE_PATH: basePath,
   },
   turbopack: { root: process.cwd() },
   allowedDevOrigins: [
